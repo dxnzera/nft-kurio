@@ -27,6 +27,7 @@ export function NftCard({
         </Link>
         {nft.rare && <span className="rarity-tag">RARO</span>}
         <button
+          type="button"
           className={cn("card-favorite", favorite && "is-favorite")}
           aria-label={`${favorite ? "Remover" : "Adicionar"} ${nft.name} ${favorite ? "dos" : "aos"} favoritos`}
           aria-pressed={favorite}
@@ -42,6 +43,8 @@ export function NftCard({
             <ShoppingCart size={20} />
           </button>
           <button
+            type="button"
+            className={cn(favorite && "is-favorite")}
             aria-label={`Favoritar ${nft.name}`}
             aria-pressed={favorite}
             onClick={() => toggleFavorite(nft.id)}

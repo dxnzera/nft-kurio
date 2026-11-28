@@ -618,7 +618,7 @@ a:hover {
 .nft-image-wrap {
   position: relative;
   border-radius: 23px;
-  padding: 12px 4px;
+  padding: 6px;
   background: var(--card);
   min-width: 0;
 }
@@ -633,6 +633,7 @@ a:hover {
 }
 .card-favorite {
   position: absolute;
+  z-index: 2;
   right: 12px;
   top: 12px;
   width: 29px;
@@ -643,14 +644,19 @@ a:hover {
   border-radius: 50%;
   display: grid;
   place-items: center;
+  transition:
+    color 0.18s,
+    border-color 0.18s;
 }
-.nft-grid > .nft-card:not(:first-child) .card-favorite {
-  opacity: 0;
+.card-favorite::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
 }
-.nft-grid > .nft-card:hover .card-favorite,
-.nft-grid > .nft-card:focus-within .card-favorite,
-.nft-grid > .nft-card .card-favorite.is-favorite {
-  opacity: 1;
+.card-favorite:hover,
+.card-favorite:focus-visible {
+  color: var(--accent-bright);
+  border-color: var(--accent);
 }
 .card-actions {
   display: none;
@@ -2200,7 +2206,7 @@ a:hover {
   }
   .nft-image-wrap {
     border-radius: 0;
-    padding: 4px;
+    padding: 6px;
     height: 250px;
     display: grid;
     align-items: center;
@@ -3777,7 +3783,6 @@ a:hover {
 }
 .favorites-grid .nft-image-wrap {
   height: auto;
-  padding: 6px;
 }
 .favorites-grid .nft-name {
   margin-inline: 0;
@@ -3786,16 +3791,24 @@ a:hover {
   margin-inline: 0;
 }
 .favorite-remove {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-top: 12px;
   color: var(--muted);
-  font-size: 11px;
-  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  min-height: 44px;
+  transition:
+    color 0.18s,
+    background-color 0.18s;
 }
-.favorite-remove:hover {
+.favorite-remove:hover,
+.favorite-remove:focus-visible,
+.favorite-remove:active {
   color: var(--accent-bright);
+  background: #d28a4c12;
 }
 .favorites-explore {
   margin-top: 36px;

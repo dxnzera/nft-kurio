@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "../lib/router";
-import { ArrowRight, Heart } from "lucide-react";
+import { ArrowRight, Heart, Trash2 } from "lucide-react";
 import { NftCard } from "../components/nft-card";
 import { Button } from "../components/ui/button";
 import { decimal } from "../lib/money";
@@ -50,12 +50,13 @@ export function FavoritesPage() {
               <div className="favorite-item" key={nft.id}>
                 <NftCard nft={nft} />
                 <button
+                  type="button"
                   className="favorite-remove"
                   onClick={() => toggleFavorite(nft.id)}
-                  aria-label={`Retirar ${nft.name} da lista de interesse`}
+                  aria-label={`Remover ${nft.name} da lista de interesse`}
                 >
-                  <Heart size={15} />
-                  Remover da lista
+                  <Trash2 size={16} aria-hidden="true" />
+                  Remover
                 </button>
               </div>
             ))}
