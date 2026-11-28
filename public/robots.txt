@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /perfil
+Disallow: /carteiras
+Disallow: /favoritos
+Disallow: /pagamento
+Disallow: /pedido/
+Disallow: /cenarios
